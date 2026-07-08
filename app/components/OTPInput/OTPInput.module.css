@@ -1,0 +1,76 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+  text-align: center;
+}
+
+.instruction {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  color: var(--color-body);
+}
+
+.boxes {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.box {
+  width: 44px;
+  height: 48px;
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.box:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.boxesError .box {
+  border-color: var(--color-danger-text);
+}
+
+.boxesVerifying .box {
+  opacity: 0.6;
+}
+
+.resend {
+  background: transparent;
+  border: none;
+  padding: var(--space-xs);
+  color: var(--color-primary);
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+  cursor: pointer;
+}
+
+.resend:hover:not(:disabled) {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.resend:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.resend:disabled {
+  color: var(--color-placeholder);
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}

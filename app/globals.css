@@ -1,0 +1,256 @@
+/*
+ * globals.css — Entry Permit design tokens + base styles
+ * Generated from DESIGN.md. Every value here traces to a documented token.
+ * Components consume these custom properties; never hard-code a hex, size, or space.
+ */
+
+:root {
+  /* ---------------------------------------------------------------------
+   * Color ramps (DESIGN.md §2)
+   * ------------------------------------------------------------------- */
+  /* Teal — accent */
+  --teal-50: #f0fdfa;
+  --teal-100: #ccfbf1;
+  --teal-200: #99f6e4;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+  --teal-700: #0f766e;
+  --teal-800: #115e59;
+  --teal-900: #134e4a;
+  --teal-950: #042f2e;
+
+  /* Slate — neutral */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  /* Danger — negative/error only */
+  --danger-50: #fef2f2;
+  --danger-100: #fee2e2;
+  --danger-200: #fecaca;
+  --danger-300: #fca5a5;
+  --danger-400: #f87171;
+  --danger-500: #ef4444;
+  --danger-600: #dc2626;
+  --danger-700: #b91c1c;
+  --danger-800: #991b1b;
+  --danger-900: #7f1d1d;
+  --danger-950: #450a0a;
+
+  /* ---------------------------------------------------------------------
+   * Semantic aliases — the names components should prefer
+   * ------------------------------------------------------------------- */
+  --color-bg: var(--slate-50);            /* Paper / page background */
+  --color-surface: var(--slate-100);      /* card, input, subtle fill */
+  --color-border: var(--slate-200);       /* borders, dividers, outlines */
+  --color-border-strong: var(--slate-300);
+  --color-ink: var(--slate-900);          /* headings / primary text */
+  --color-body: var(--slate-700);         /* default body text */
+  --color-muted: var(--slate-500);        /* secondary / helper text */
+  --color-placeholder: var(--slate-400);  /* placeholder / disabled text */
+
+  --color-primary: var(--teal-600);       /* the one accent — action + valid */
+  --color-primary-hover: var(--teal-700);
+  --color-primary-tint: var(--teal-50);
+  --color-on-primary: var(--slate-50);
+  --color-focus: var(--teal-500);         /* focus ring */
+
+  --color-positive-tint: var(--teal-50);
+  --color-positive-text: var(--teal-800);
+
+  --color-danger: var(--danger-600);      /* invalid surface / deny */
+  --color-danger-text: var(--danger-700); /* error text on Paper (AA) */
+  --color-danger-tint: var(--danger-100);
+  --color-danger-tint-text: var(--danger-800);
+  --color-danger-dot: var(--danger-500);
+  --color-on-danger: var(--slate-50);
+
+  /* ---------------------------------------------------------------------
+   * Typography (DESIGN.md §3) — Manrope via next/font (--font-manrope)
+   * ------------------------------------------------------------------- */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-display-weight: 700;
+  --text-display-lh: 1.15;
+  --text-display-ls: -0.02em;
+
+  --text-headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-headline-weight: 600;
+  --text-headline-lh: 1.25;
+  --text-headline-ls: -0.01em;
+
+  --text-title-size: 1.125rem;
+  --text-title-weight: 600;
+  --text-title-lh: 1.3;
+
+  --text-body-size: 1rem;
+  --text-body-weight: 400;
+  --text-body-lh: 1.55;
+
+  --text-body-sm-size: 0.875rem;
+
+  --text-label-size: 0.8125rem;
+  --text-label-weight: 600;
+  --text-label-lh: 1.3;
+  --text-label-ls: 0.01em;
+
+  /* Cap measure for prose (DESIGN.md: 65–75ch) */
+  --measure: 68ch;
+
+  /* ---------------------------------------------------------------------
+   * Radius (DESIGN.md rounded scale)
+   * ------------------------------------------------------------------- */
+  --radius-sm: 6px;   /* controls: buttons, inputs, badges */
+  --radius-md: 8px;   /* containers */
+  --radius-lg: 12px;  /* permit + signature surfaces */
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------------------
+   * Spacing — 8px scale (DESIGN.md Grid Rule)
+   * ------------------------------------------------------------------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* ---------------------------------------------------------------------
+   * Elevation (DESIGN.md §4) — the only shadow in the system
+   * ------------------------------------------------------------------- */
+  --shadow-float: 0 2px 8px rgba(15, 23, 42, 0.08);
+
+  /* ---------------------------------------------------------------------
+   * Semantic z-index scale (never arbitrary 999 values)
+   * ------------------------------------------------------------------- */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-modal-backdrop: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+  --z-tooltip: 1500;
+
+  /* ---------------------------------------------------------------------
+   * Motion — responsive, ease-out, no bounce (DESIGN.md motion rules)
+   * ------------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quart-ish */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+  /* Focus ring, reused by every interactive component */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+
+  /* Minimum comfortable touch target */
+  --touch-target: 44px;
+}
+
+/* -----------------------------------------------------------------------
+ * Base / reset
+ * --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 2px;
+}
+
+/* Remove default focus outline only where we supply a visible ring;
+ * keep a strong fallback for anything that doesn't. */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------
+ * Reduced motion (DESIGN.md: not optional)
+ * --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen-reader-only utility for icon-only / a11y labels */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,81 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.label {
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+  line-height: var(--text-label-lh);
+  letter-spacing: var(--text-label-ls);
+  color: var(--color-body);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: var(--touch-target);
+  /* room for the chevron on the right */
+  padding: var(--space-sm) calc(var(--space-md) + 20px + var(--space-sm))
+    var(--space-sm) var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+/* Placeholder (empty value) reads as muted */
+.select:invalid,
+.select:has(option[value=""]:checked) {
+  color: var(--color-placeholder);
+}
+
+.select:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  color: var(--color-placeholder);
+}
+
+.chevron {
+  position: absolute;
+  right: var(--space-md);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.selectError {
+  border-color: var(--color-danger-text);
+}
+
+.selectError:focus-visible {
+  border-color: var(--color-danger-text);
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 4px var(--color-danger);
+}
+
+.helper {
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-lh);
+  color: var(--color-muted);
+}
