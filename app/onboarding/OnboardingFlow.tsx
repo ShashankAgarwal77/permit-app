@@ -10,6 +10,7 @@ import {
   StepIndicator,
   PhotoUpload,
 } from "../components";
+import { saveProfile, fileToDataUrl } from "../lib/profile";
 import styles from "./OnboardingFlow.module.css";
 
 export type Role = "visitor" | "officer" | "gate";
@@ -99,7 +100,7 @@ export function OnboardingFlow({ initialRole }: { initialRole: Role }) {
     setOtpKey((k) => k + 1);
   }
 
-  function handleProfileSubmit() {
+  async function handleProfileSubmit() {
     let hasError = false;
     if (!name.trim()) {
       setNameError("Enter your full name as it appears on your ID.");
@@ -113,10 +114,11 @@ export function OnboardingFlow({ initialRole }: { initialRole: Role }) {
     } else {
       setPhotoError(undefined);
     }
-    if (hasError) return;
+    if (hasError || !photoFile) return;
 
     setSubmitting(true);
-    // Simulated profile save.
+    const photoDataUrl = await fileToDataUrl(photoFile);
+    saveProfile({ name: name.trim(), photoDataUrl });
     window.setTimeout(() => {
       router.push(`/${role}`);
     }, 500);

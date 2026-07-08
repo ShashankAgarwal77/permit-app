@@ -28,7 +28,7 @@ export interface SelectProps
  * TextInput, with a lucide chevron. Error uses the Danger ramp.
  */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { label, options, placeholder, helper, error, className, ...rest },
+  { label, options, placeholder, helper, error, className, value, defaultValue, ...rest },
   ref,
 ) {
   const id = useId();
@@ -36,6 +36,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   const errorId = `${id}-error`;
   const hasError = Boolean(error);
   const describedBy = hasError ? errorId : helper ? helperId : undefined;
+  const isControlled = value !== undefined;
 
   const selectClass = [
     styles.select,
@@ -58,7 +59,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           className={selectClass}
           aria-invalid={hasError || undefined}
           aria-describedby={describedBy}
-          defaultValue={rest.defaultValue ?? (placeholder ? "" : undefined)}
+          {...(isControlled
+            ? { value }
+            : { defaultValue: defaultValue ?? (placeholder ? "" : undefined) })}
           {...rest}
         >
           {placeholder && (

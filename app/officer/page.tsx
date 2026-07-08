@@ -1,5 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Inbox } from "lucide-react";
-import { EmptyState } from "../components";
+import { EmptyState, AppShell } from "../components";
+import { getProfile, clearProfile, type Profile } from "../lib/profile";
 import styles from "../role-landing.module.css";
 
 /**
@@ -8,14 +13,37 @@ import styles from "../role-landing.module.css";
  * ai/product/workflows/request-and-approval.md.
  */
 export default function OfficerHome() {
+  const router = useRouter();
+  const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
+
+  useEffect(() => {
+    const p = getProfile();
+    setProfile(p);
+    if (!p) router.replace("/onboarding?role=officer");
+  }, [router]);
+
+  if (!profile) return null;
+
+  function handleSignOut() {
+    clearProfile();
+    router.push("/onboarding?role=officer");
+  }
+
   return (
-    <main className={styles.page}>
-      <p className={styles.roleTag}>Signed in — Approving Officer</p>
-      <EmptyState
-        icon={Inbox}
-        title="No pending requests"
-        description="When a visitor submits a request, it will appear here for review."
-      />
-    </main>
+    <AppShell
+      variant="home"
+      role="officer"
+      userName={profile.name}
+      userPhotoDataUrl={profile.photoDataUrl}
+      onSignOut={handleSignOut}
+    >
+      <main className={styles.page}>
+        <EmptyState
+          icon={Inbox}
+          title="No pending requests"
+          description="When a visitor submits a request, it will appear here for review."
+        />
+      </main>
+    </AppShell>
   );
 }

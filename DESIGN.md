@@ -203,6 +203,19 @@ Every component is built from the Teal/Slate ramps, the Manrope hierarchy, the 8
 
 **Focus & touch (applies to every interactive component).** Focus-visible is a 2px `teal-500` (#14b8a6) ring offset 2px from the element — never removed. Minimum touch target 44×44px regardless of visual size. Disabled controls drop to `slate-400` (#94a3b8) text/border on `slate-100` (#f1f5f9) fill, cursor not-allowed, and are removed from the tab order only when semantically inert.
 
+### App Shell
+
+- **Appearance:** sticky top bar, 56px height, `slate-50` fill, `slate-200` 1px bottom border (flat, no shadow — Near-Zero Rule), horizontal padding `md`–`lg`, plus `padding-top: env(safe-area-inset-top)` so it clears device notches. z-index `--z-sticky`.
+  - **Left:** either the wordmark "Entry Permit" (Title token, slate-900) on a top-level/home screen, or a Back affordance (`ChevronLeft` 16px + "Back", Label token, slate-500, hover slate-700) when the screen is nested — mutually exclusive, driven by a `variant` prop. This replaces the back-button pattern previously duplicated per-screen.
+  - **Right:** a Profile Card — the signed-in user's on-file photo (24px circle, `rounded.full`) + name (Label token, slate-900, truncates), the two acting as one tappable unit. Tapping opens a small floating menu (the one permitted `shadow-float`, `slate-50` fill, `slate-200` border, `rounded.md`) containing a single **Sign out** action.
+  - Content below the bar sits in each screen's existing centered container — App Shell frames what's already there, it doesn't introduce a new content width.
+- **States:** menu/sheet closed / menu open (desktop) / sheet open (mobile) / no photo yet (rare — falls back to a plain `slate-200` circle with the name's first initial in `slate-700`).
+- **Responsive:** the bar's height (56px) and left slot are identical at every width. The right slot adapts:
+  - **≥640px:** the full profile card (avatar + name) is visible; tapping opens the `shadow-float` dropdown menu (Sign out) anchored beneath it.
+  - **<640px:** the profile card collapses to a single hamburger icon button (`Menu`, 20px, `slate-700`) to keep the bar uncluttered at narrow widths. Tapping opens a bottom sheet — the same mobile-overlay pattern already used by Select and DateTimeWindowPicker, not a new side-drawer motif — containing the profile summary (avatar + name + role tag) at top and Sign out below.
+  - No hamburger item list beyond profile + Sign out; there's no second nav destination yet. Add real nav items only when a role actually has more than one place to go.
+- **Explicitly deferred — do not add without a real feature behind it:** no search input, no notification bell. Neither has a searchable data set or a notification system to back it yet; adding the icon without the feature is dead UI. Add them in their own pass once a real need exists (e.g. a searchable Officer queue).
+
 ### Icons
 
 **Library:** [lucide-react](https://lucide.dev) (`lucide-react`), imported per-icon so only used glyphs ship. Lucide's line style — even 2px strokes, rounded joins, geometric-humanist forms — is the visual match for Manrope and the "efficient, calm, official" register. No second icon set; lucide is the only source, the way Manrope is the only typeface.
@@ -360,3 +373,4 @@ Every component is built from the Teal/Slate ramps, the Manrope hierarchy, the 8
 - **Don't** use the Danger ramp for emphasis, urgency, or decoration — red means error and nothing else.
 - **Don't** load Manrope via a Google CDN `<link>`; use `next/font/google` so it's self-hosted (privacy + no layout shift).
 - **Don't** introduce a second icon set or ornamental icons; lucide only, meaning only.
+- **Don't** add chrome (search, notifications, dashboards) because "apps have that" — every affordance in the App Shell must have a real feature behind it. A search bar with nothing to search is worse than no search bar.
